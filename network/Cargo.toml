@@ -8,10 +8,10 @@ documentation = "https://docs.rs/ascalon-network"
 repository = "https://github.com/valaphee/ascalon"
 
 [dependencies]
+tokio-util = { version = "0.7", features = ["codec"] }
+
 bytes = "1"
 zerocopy = "0.8"
-
-tokio-util = { version = "0.7", features = ["codec"] }
 
 lz4_flex = "0.14"
 rc4 = "0.2"
