@@ -1,5 +1,3 @@
-#![feature(read_le)]
-
 pub mod archive;
 pub mod packfile;
 
@@ -24,11 +22,11 @@ impl<'a> BitReader<'a> {
     }
 
     fn peek(&mut self, count: u32) -> u32 {
-        use std::io::Read as _;
-
         if self.bits < count
-            && let Ok(word) = self.input.read_le::<u32>()
+            && let Some(bytes) = self.input.get(..4)
         {
+            let word = u32::from_le_bytes(bytes.try_into().unwrap());
+            self.input = &self.input[4..];
             self.word |= u64::from(word) << (32 - self.bits);
             self.bits += 32;
         }

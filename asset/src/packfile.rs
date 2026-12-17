@@ -1,6 +1,6 @@
-use std::io::{Error, ErrorKind, Read as _, Result};
+use std::io::{Error, ErrorKind, Result};
 
-use zerocopy::little_endian::{F32, U16, U32, U64};
+use zerocopy::little_endian::{F32, I32, I64, U16, U32, U64};
 use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout, NativeEndian, Usize};
 
 pub type Byte = u8;
@@ -70,7 +70,10 @@ impl Packfile {
             let fixup_count = if chunk.header().data_size.get() == 0 {
                 0
             } else {
-                chunk.extra_bytes().read_le::<u32>()? as usize
+                U32::read_from_prefix(chunk.extra_bytes())
+                    .map_err(|_| ErrorKind::UnexpectedEof)?
+                    .0
+                    .get() as usize
             };
 
             size += chunk.header().header_size.get() as usize
@@ -91,7 +94,10 @@ impl Packfile {
             let fixup_count = if chunk.header().data_size.get() == 0 {
                 0
             } else {
-                chunk_extra_bytes.read_le::<u32>()? as usize
+                let (fixup_count, _chunk_extra_bytes) = U32::read_from_prefix(chunk_extra_bytes)
+                    .map_err(|_| ErrorKind::UnexpectedEof)?;
+                chunk_extra_bytes = _chunk_extra_bytes;
+                fixup_count.get() as usize
             };
             let fixups = <[U32]>::ref_from_bytes(&chunk_extra_bytes[..fixup_count * 4]).unwrap();
 
@@ -105,8 +111,14 @@ impl Packfile {
                 bytes.extend_from_slice(&chunk_bytes[pos..fixup]);
 
                 let offset = match src_ptr_width {
-                    4 => (&chunk_bytes[fixup..]).read_le::<i32>()? as isize,
-                    8 => (&chunk_bytes[fixup..]).read_le::<i64>()? as isize,
+                    4 => I32::read_from_prefix(&chunk_bytes[fixup..])
+                        .map_err(|_| ErrorKind::UnexpectedEof)?
+                        .0
+                        .get() as isize,
+                    8 => I64::read_from_prefix(&chunk_bytes[fixup..])
+                        .map_err(|_| ErrorKind::UnexpectedEof)?
+                        .0
+                        .get() as isize,
                     _ => unreachable!(),
                 };
 

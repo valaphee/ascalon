@@ -1,7 +1,5 @@
-#![feature(array_try_from_fn, read_array, read_le)]
-
 use std::fmt::Debug;
-use std::io::{Error, ErrorKind, Read as _, Result};
+use std::io::{Error, ErrorKind, Result};
 use std::net::{Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6};
 
 use bytes::{BufMut as _, BytesMut};
@@ -25,7 +23,7 @@ impl Encode for u8 {
 
 impl Decode for u8 {
     fn decode(buf: &mut &[u8]) -> Result<Self> {
-        buf.read_le()
+        Ok(u8::from_le_bytes(read_array(buf)?))
     }
 }
 
@@ -39,7 +37,7 @@ impl Encode for u16 {
 
 impl Decode for u16 {
     fn decode(buf: &mut &[u8]) -> Result<Self> {
-        buf.read_le()
+        Ok(u16::from_le_bytes(read_array(buf)?))
     }
 }
 
@@ -83,7 +81,7 @@ impl Encode for u64 {
 
 impl Decode for u64 {
     fn decode(buf: &mut &[u8]) -> Result<Self> {
-        buf.read_le()
+        Ok(u64::from_le_bytes(read_array(buf)?))
     }
 }
 
@@ -97,7 +95,7 @@ impl Encode for f32 {
 
 impl Decode for f32 {
     fn decode(buf: &mut &[u8]) -> Result<Self> {
-        buf.read_le()
+        Ok(f32::from_le_bytes(read_array(buf)?))
     }
 }
 
@@ -131,7 +129,7 @@ impl Encode for Uuid {
 
 impl Decode for Uuid {
     fn decode(buf: &mut &[u8]) -> Result<Self> {
-        Ok(Self::from_bytes_le(buf.read_array()?))
+        Ok(Self::from_bytes_le(read_array(buf)?))
     }
 }
 
@@ -159,20 +157,20 @@ impl Encode for SocketAddr {
 
 impl Decode for SocketAddr {
     fn decode(buf: &mut &[u8]) -> Result<Self> {
-        match buf.read_le::<u16>()? {
+        match u16::from_le_bytes(read_array(buf)?) {
             2 => {
-                let port = buf.read_le()?;
-                let ip = Ipv4Addr::from(buf.read_array()?);
+                let port = u16::from_le_bytes(read_array(buf)?);
+                let ip = Ipv4Addr::from(read_array(buf)?);
 
-                buf.read_array::<20>()?;
+                read_array::<20>(buf)?;
 
                 Ok(Self::V4(SocketAddrV4::new(ip, port)))
             }
             23 => {
-                let port = buf.read_le()?;
-                let flowinfo = buf.read_le()?;
-                let ip = Ipv6Addr::from(buf.read_array()?);
-                let scope_id = buf.read_le()?;
+                let port = u16::from_le_bytes(read_array(buf)?);
+                let flowinfo = u32::from_le_bytes(read_array(buf)?);
+                let ip = Ipv6Addr::from(read_array(buf)?);
+                let scope_id = u32::from_le_bytes(read_array(buf)?);
 
                 Ok(Self::V6(SocketAddrV6::new(ip, port, flowinfo, scope_id)))
             }
@@ -215,6 +213,17 @@ impl<T: Encode, const N: usize> Encode for [T; N] {
 
 impl<T: Decode, const N: usize> Decode for [T; N] {
     fn decode(buf: &mut &[u8]) -> Result<Self> {
-        std::array::try_from_fn(|_| T::decode(buf))
+        (0..N)
+            .map(|_| T::decode(buf))
+            .collect::<Result<Vec<_>>>()?
+            .try_into()
+            .map_err(|_| Error::from(ErrorKind::InvalidData))
     }
+}
+
+fn read_array<const N: usize>(buf: &mut &[u8]) -> Result<[u8; N]> {
+    let (bytes, _buf) = buf.split_at_checked(N).ok_or(ErrorKind::UnexpectedEof)?;
+    *buf = _buf;
+
+    Ok(bytes.try_into().unwrap())
 }
