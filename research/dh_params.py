@@ -1,9 +1,10 @@
 import struct
+import sys
 from pathlib import Path
 
 import pefile
 
-path = Path(r"C:\Program Files\Guild Wars 2\Gw2-64.exe")
+path = Path(sys.argv[1])
 data = path.read_bytes()
 
 pe = pefile.PE(data=data)

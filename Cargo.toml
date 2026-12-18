@@ -4,6 +4,8 @@ members = [
     "packfile-schema",
     "network",
     "protocol",
-    "protocol-schema"
+    "protocol-schema",
+    "research/proxy_game",
+    "research/proxy_auth",
 ]
 resolver = "3"

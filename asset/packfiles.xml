@@ -22085,6 +22085,1063 @@
           <Token Name="guid" />
         </ArrayPtr>
       </Version>
+      <Version Id="79" TypeName="PackMapEnvironmentV79">
+        <ArrayPtr Name="dataLocalArray" TypeName="PackMapEnvDataLocalV78">
+          <ArrayPtr Name="lighting" TypeName="PackMapEnvDataLightingV76">
+            <List Name="lights" TypeName="PackMapEnvDataLightV76">
+              <Byte3 Name="color" />
+              <Float Name="intensity" />
+              <Float3 Name="direction" />
+            </List>
+            <Float Name="shadowInfluence" />
+            <Byte3 Name="backlightColor" />
+            <Float Name="backlightIntensity" />
+          </ArrayPtr>
+          <ArrayPtr Name="lightingCharGroups" TypeName="PackMapEnvDataLightingCharGroupV47">
+            <ArrayPtr Name="lightingChar" TypeName="PackMapEnvDataLightingCharV47">
+              <Float Name="sunScale" />
+              <Float Name="saturation" />
+              <Float Name="sunFill" />
+              <Float Name="ambScale" />
+              <Float Name="ambFill" />
+              <Byte Name="flags" />
+            </ArrayPtr>
+          </ArrayPtr>
+          <Ptr Name="clouds" TypeName="PackMapEnvDataCloudsV76">
+            <ArrayPtr Name="layers" TypeName="PackMapEnvDataLayerV76">
+              <Float Name="altitude" />
+              <Float Name="cutOut" />
+              <Float Name="depth" />
+              <Float Name="extent" />
+              <Float Name="scale" />
+              <FileName Name="texture" />
+              <ArrayPtr Name="attributes" TypeName="PackMapEnvDataLayerAttributesV76">
+                <Float Name="brightness" />
+                <Float Name="density" />
+                <Float Name="haze" />
+                <Float Name="lightIntensity" />
+                <Float2 Name="velocity" />
+                <Float Name="fadeWidth" />
+                <Float Name="fadeEnd" />
+                <Dword Name="reserved" />
+              </ArrayPtr>
+              <WcharPtr Name="name" />
+              <Dword Name="reserved" />
+            </ArrayPtr>
+          </Ptr>
+          <List Name="coloredLightRings" TypeName="PackMapEnvDataColoredLightRingsV47">
+            <Float2 Name="range" />
+            <Array Name="distances" Size="6" TypeName="Float" />
+            <Array Name="lightColors" Size="6" TypeName="Byte4" />
+            <Array Name="shadowColors" Size="6" TypeName="Byte4" />
+          </List>
+          <List Name="effect" TypeName="PackMapEnvDataEffectV76">
+            <Byte4 Name="glow" />
+            <Byte4 Name="tintColor" />
+            <Byte4 Name="tintTargetColor" />
+            <Float Name="saturation" />
+            <Float Name="tintAmount" />
+            <Float Name="tintFocus" />
+            <Byte4 Name="glowLevel" />
+            <Float Name="glowAmplify" />
+            <Float Name="focalDepth" />
+            <Float Name="focalRange" />
+            <Float Name="ssaoAmount" />
+            <Float Name="ssaoBrighten" />
+            <Float Name="ssaoContrast" />
+            <Float Name="ssaoSunScale" />
+            <Dword Name="flags" />
+            <FileName Name="clutTexturePath" />
+            <Ptr Name="ext" TypeName="PackMapEnvDataEffectExV47">
+              <Dword Name="dummy" />
+            </Ptr>
+          </List>
+          <List Name="haze" TypeName="PackMapEnvDataHazeV76">
+            <Byte4 Name="nearColor" />
+            <Byte4 Name="farColor" />
+            <Float2 Name="distRange" />
+            <Byte4 Name="heightColor" />
+            <Float2 Name="heightRange" />
+            <Float Name="depthCue" />
+            <Float2 Name="sunDirRange" />
+          </List>
+          <List Name="particleFields" TypeName="PackMapEnvDataPFieldV76">
+            <Float Name="altitude" />
+            <Float2 Name="angle" />
+            <Word Name="clusterCount" />
+            <Float2 Name="clustering" />
+            <Float Name="depth" />
+            <Float Name="deviation" />
+            <Float2 Name="deviationSpeed" />
+            <Word Name="extent" />
+            <Float Name="fade" />
+            <Float3 Name="fieldDirection" />
+            <Word Name="flags" />
+            <Float2 Name="lifetime" />
+            <Float2 Name="opacity" />
+            <Word Name="particleCount" />
+            <Float2 Name="period" />
+            <Float2 Name="rotation" />
+            <Float2 Name="scaleX" />
+            <Float2 Name="scaleY" />
+            <Dword Name="seed" />
+            <Float2 Name="speed" />
+            <Dword2 Name="texColRow" />
+            <Float Name="texFPS" />
+            <FileName Name="texPath" />
+            <Byte Name="type" />
+            <WcharPtr Name="name" />
+            <Dword Name="reserved" />
+          </List>
+          <ArrayPtr Name="particleFieldCutouts" TypeName="PackMapEnvDataPFieldCutoutV47">
+            <WcharPtr Name="name" />
+            <Float4 Name="x" />
+            <Float4 Name="y" />
+            <Float4 Name="z" />
+          </ArrayPtr>
+          <Ptr Name="sky" TypeName="PackMapEnvDataSkyV76">
+            <Byte Name="flags" />
+            <Float Name="dayBrightness" />
+            <Float Name="dayHazeBottom" />
+            <Float Name="dayHazeDensity" />
+            <Float Name="dayHazeFalloff" />
+            <Float Name="dayLightIntensity" />
+            <Float Name="dayStarDensity" />
+            <Float Name="nightBrightness" />
+            <Float Name="nightHazeBottom" />
+            <Float Name="nightHazeDensity" />
+            <Float Name="nightHazeFalloff" />
+            <Float Name="nightLightIntensity" />
+            <Float Name="nightStarDensity" />
+            <Float Name="verticalOffset" />
+          </Ptr>
+          <Ptr Name="skyCards" TypeName="PackMapEnvDataSkyCardsV78">
+            <ArrayPtr Name="cards" TypeName="PackMapEnvDataSkyCardV78">
+              <Struct Name="day" TypeName="PackMapEnvDataSkyCardAttributesV78">
+                <Float Name="azimuth" />
+                <Float Name="density" />
+                <Float Name="hazeDensity" />
+                <Float Name="latitude" />
+                <Float Name="lightIntensity" />
+                <Float Name="minHaze" />
+                <Float2 Name="scale" />
+                <Float Name="speed" />
+                <FileName Name="texture" />
+                <Float4 Name="textureUV" />
+                <Float Name="brightness" />
+                <Byte Name="flags" />
+                <Ptr Name="lensFlare" TypeName="PackMapEnvLensFlareV47">
+                  <ArrayPtr Name="atoms" TypeName="PackMapEnvLensFlareAtomV47">
+                    <Dword Name="rows" />
+                    <Dword Name="columns" />
+                    <Dword Name="start" />
+                    <Float Name="fps" />
+                    <Byte4 Name="color" />
+                    <Float2 Name="offset" />
+                    <Float2 Name="scale" />
+                    <Float Name="baseRotation" />
+                    <Float Name="cameraRotation" />
+                    <Byte Name="flags" />
+                  </ArrayPtr>
+                  <ArrayPtr Name="textures" TypeName="PackMapEnvLensFlareTextureV47">
+                    <FileName Name="texture" />
+                  </ArrayPtr>
+                  <FileName Name="material" />
+                  <Float2 Name="fadeBand" />
+                  <Float2 Name="reverseFadeBand" />
+                  <Float Name="opacityCoeff" />
+                  <Byte Name="flags" />
+                  <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                    <Dword Name="token" />
+                    <Float4 Name="value" />
+                  </ArrayPtr>
+                </Ptr>
+                <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardAttributesExV47">
+                  <Dword Name="dummy" />
+                </Ptr>
+              </Struct>
+              <Struct Name="night" TypeName="PackMapEnvDataSkyCardAttributesV78">
+                <Float Name="azimuth" />
+                <Float Name="density" />
+                <Float Name="hazeDensity" />
+                <Float Name="latitude" />
+                <Float Name="lightIntensity" />
+                <Float Name="minHaze" />
+                <Float2 Name="scale" />
+                <Float Name="speed" />
+                <FileName Name="texture" />
+                <Float4 Name="textureUV" />
+                <Float Name="brightness" />
+                <Byte Name="flags" />
+                <Ptr Name="lensFlare" TypeName="PackMapEnvLensFlareV47">
+                  <ArrayPtr Name="atoms" TypeName="PackMapEnvLensFlareAtomV47">
+                    <Dword Name="rows" />
+                    <Dword Name="columns" />
+                    <Dword Name="start" />
+                    <Float Name="fps" />
+                    <Byte4 Name="color" />
+                    <Float2 Name="offset" />
+                    <Float2 Name="scale" />
+                    <Float Name="baseRotation" />
+                    <Float Name="cameraRotation" />
+                    <Byte Name="flags" />
+                  </ArrayPtr>
+                  <ArrayPtr Name="textures" TypeName="PackMapEnvLensFlareTextureV47">
+                    <FileName Name="texture" />
+                  </ArrayPtr>
+                  <FileName Name="material" />
+                  <Float2 Name="fadeBand" />
+                  <Float2 Name="reverseFadeBand" />
+                  <Float Name="opacityCoeff" />
+                  <Byte Name="flags" />
+                  <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                    <Dword Name="token" />
+                    <Float4 Name="value" />
+                  </ArrayPtr>
+                </Ptr>
+                <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardAttributesExV47">
+                  <Dword Name="dummy" />
+                </Ptr>
+              </Struct>
+              <Dword Name="flags" />
+              <WcharPtr Name="name" />
+              <Float3 Name="location" />
+              <Ptr Name="material" TypeName="PackMapEnvDataSkyCardMaterialV47">
+                <FileName Name="filename" />
+                <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                  <Dword Name="token" />
+                  <Float4 Name="value" />
+                </ArrayPtr>
+                <ArrayPtr Name="textures" TypeName="PackMapEnvDataShaderTextureV47">
+                  <FileName Name="filename" />
+                  <Float4 Name="textureUV" />
+                </ArrayPtr>
+                <Struct Name="textureAnimation" TypeName="PackEnvDataSkyCardAnimationV47">
+                  <Float2 Name="textureAnimTranslation" />
+                  <Float2 Name="textureAnimScaleRangeX" />
+                  <Float2 Name="textureAnimScaleRangeY" />
+                  <Float2 Name="textureAnimScaleSpeed" />
+                  <Float Name="textureAnimRotation" />
+                  <Dword Name="texCoords" />
+                </Struct>
+                <Struct Name="flipbook" TypeName="PackMapEnvDataSkycardFlipbookV47">
+                  <Dword Name="rows" />
+                  <Dword Name="columns" />
+                  <Dword Name="start" />
+                  <Dword Name="count" />
+                  <Float Name="fps" />
+                </Struct>
+              </Ptr>
+              <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardExV47">
+                <Dword Name="dummy" />
+              </Ptr>
+            </ArrayPtr>
+          </Ptr>
+          <Ptr Name="spawns" TypeName="PackMapEnvDataSpawnGroupsV47">
+            <ArrayPtr Name="spawnGroups" TypeName="PackMapEnvDataSpawnListV47">
+              <ArrayPtr Name="spawns" TypeName="PackMapEnvDataSpawnModelDataV47">
+                <Dword2 Name="spawnRange" />
+                <Dword2 Name="lifeSpan" />
+                <Float2 Name="scaleRange" />
+                <Float2 Name="heightRange" />
+                <Float2 Name="rotXRange" />
+                <Float2 Name="rotYRange" />
+                <Float2 Name="rotZRange" />
+                <Float Name="probability" />
+                <Float Name="delay" />
+                <Dword Name="flags" />
+                <Token Name="animSequence" />
+                <FileName Name="modelFile" />
+                <Word Name="maxConcurrent" />
+              </ArrayPtr>
+            </ArrayPtr>
+            <ArrayPtr Name="targets" TypeName="Token" />
+          </Ptr>
+          <List Name="water" TypeName="PackMapEnvDataWaterV76">
+            <Dword Name="waterFlags" />
+            <Float Name="animAmplitude" />
+            <Float Name="animChoppiness" />
+            <Float2 Name="animWind" />
+            <Float Name="bumpAmount" />
+            <Float Name="bumpAngle0" />
+            <Float Name="bumpAngle1" />
+            <Float Name="bumpScale0" />
+            <Float Name="bumpScale1" />
+            <Float Name="bumpSpeed0" />
+            <Float Name="bumpSpeed1" />
+            <Float Name="bumpTile0" />
+            <Float Name="bumpTile1" />
+            <Float Name="patternAngle" />
+            <Float Name="patternTile" />
+            <Float Name="patternSpeed" />
+            <Float Name="patternEdge" />
+            <Byte4 Name="surfaceShallowColor" />
+            <Byte4 Name="surfaceDeepColor" />
+            <Byte4 Name="patternColor" />
+            <Float Name="surfaceFresnel" />
+            <Float Name="distortAmount" />
+            <Float Name="depthAttenuation" />
+            <FileName Name="materialFilename" />
+            <ArrayPtr Name="textureFilenames" TypeName="FileName" />
+            <ArrayPtr Name="constantTokens" TypeName="Dword" />
+            <ArrayPtr Name="constantValues" TypeName="Float4" />
+            <Float Name="foamSpawn" />
+            <Float Name="foamDissolve" />
+            <Float Name="foamDepthAttenuation" />
+            <Byte4 Name="foamColor0" />
+            <Byte4 Name="foamColor1" />
+          </List>
+          <List Name="wind" TypeName="PackMapEnvDataWindV76">
+            <Byte Name="azimuth" />
+            <Byte Name="elevation" />
+            <Byte Name="noise" />
+            <Byte Name="speed" />
+            <Byte Name="gust" />
+            <Byte Name="gustFreq" />
+            <Byte Name="gustSpeed" />
+          </List>
+          <List Name="audio" TypeName="PackMapEnvDataAudioV47">
+            <Token Name="token" />
+          </List>
+          <WcharPtr Name="name" />
+          <ArrayPtr Name="nightMods" TypeName="Byte" />
+          <Token Name="bindTarget" />
+          <Dword Name="flags" />
+          <Ptr Name="ext" TypeName="PackMapEnvDataBaseExV47">
+            <Ptr Name="ext2" TypeName="PackMapEnvDataBaseEx2V47">
+              <Dword Name="dummy" />
+            </Ptr>
+            <Float Name="brightTime" />
+            <Float Name="dimTime" />
+            <Float Name="darkCoeff" />
+            <Float Name="darkExp" />
+            <Float Name="darkMin" />
+            <Float Name="darkMax" />
+            <Float Name="brightMin" />
+            <Float Name="brightMax" />
+            <Float Name="brightScale" />
+            <Float Name="darkScale" />
+            <Float4 Name="waterReflectionParams" />
+          </Ptr>
+          <Byte Name="type" />
+          <Token Name="guid" />
+          <ArrayPtr Name="shapeArray" TypeName="PackMapEnvDataShapeV47">
+            <Float3 Name="center" />
+            <Float Name="height" />
+            <Float Name="fadeHorizInner" />
+            <Float Name="fadeHorizOuter" />
+            <Float Name="fadeVertical" />
+            <ArrayPtr Name="vertexArray" TypeName="Float2" />
+            <Byte Name="shapeType" />
+          </ArrayPtr>
+        </ArrayPtr>
+        <Ptr Name="dataGlobal" TypeName="PackMapEnvDataGlobalV78">
+          <ArrayPtr Name="lighting" TypeName="PackMapEnvDataLightingV76">
+            <List Name="lights" TypeName="PackMapEnvDataLightV76">
+              <Byte3 Name="color" />
+              <Float Name="intensity" />
+              <Float3 Name="direction" />
+            </List>
+            <Float Name="shadowInfluence" />
+            <Byte3 Name="backlightColor" />
+            <Float Name="backlightIntensity" />
+          </ArrayPtr>
+          <ArrayPtr Name="lightingCharGroups" TypeName="PackMapEnvDataLightingCharGroupV47">
+            <ArrayPtr Name="lightingChar" TypeName="PackMapEnvDataLightingCharV47">
+              <Float Name="sunScale" />
+              <Float Name="saturation" />
+              <Float Name="sunFill" />
+              <Float Name="ambScale" />
+              <Float Name="ambFill" />
+              <Byte Name="flags" />
+            </ArrayPtr>
+          </ArrayPtr>
+          <Ptr Name="clouds" TypeName="PackMapEnvDataCloudsV76">
+            <ArrayPtr Name="layers" TypeName="PackMapEnvDataLayerV76">
+              <Float Name="altitude" />
+              <Float Name="cutOut" />
+              <Float Name="depth" />
+              <Float Name="extent" />
+              <Float Name="scale" />
+              <FileName Name="texture" />
+              <ArrayPtr Name="attributes" TypeName="PackMapEnvDataLayerAttributesV76">
+                <Float Name="brightness" />
+                <Float Name="density" />
+                <Float Name="haze" />
+                <Float Name="lightIntensity" />
+                <Float2 Name="velocity" />
+                <Float Name="fadeWidth" />
+                <Float Name="fadeEnd" />
+                <Dword Name="reserved" />
+              </ArrayPtr>
+              <WcharPtr Name="name" />
+              <Dword Name="reserved" />
+            </ArrayPtr>
+          </Ptr>
+          <List Name="coloredLightRings" TypeName="PackMapEnvDataColoredLightRingsV47">
+            <Float2 Name="range" />
+            <Array Name="distances" Size="6" TypeName="Float" />
+            <Array Name="lightColors" Size="6" TypeName="Byte4" />
+            <Array Name="shadowColors" Size="6" TypeName="Byte4" />
+          </List>
+          <List Name="effect" TypeName="PackMapEnvDataEffectV76">
+            <Byte4 Name="glow" />
+            <Byte4 Name="tintColor" />
+            <Byte4 Name="tintTargetColor" />
+            <Float Name="saturation" />
+            <Float Name="tintAmount" />
+            <Float Name="tintFocus" />
+            <Byte4 Name="glowLevel" />
+            <Float Name="glowAmplify" />
+            <Float Name="focalDepth" />
+            <Float Name="focalRange" />
+            <Float Name="ssaoAmount" />
+            <Float Name="ssaoBrighten" />
+            <Float Name="ssaoContrast" />
+            <Float Name="ssaoSunScale" />
+            <Dword Name="flags" />
+            <FileName Name="clutTexturePath" />
+            <Ptr Name="ext" TypeName="PackMapEnvDataEffectExV47">
+              <Dword Name="dummy" />
+            </Ptr>
+          </List>
+          <List Name="haze" TypeName="PackMapEnvDataHazeV76">
+            <Byte4 Name="nearColor" />
+            <Byte4 Name="farColor" />
+            <Float2 Name="distRange" />
+            <Byte4 Name="heightColor" />
+            <Float2 Name="heightRange" />
+            <Float Name="depthCue" />
+            <Float2 Name="sunDirRange" />
+          </List>
+          <List Name="particleFields" TypeName="PackMapEnvDataPFieldV76">
+            <Float Name="altitude" />
+            <Float2 Name="angle" />
+            <Word Name="clusterCount" />
+            <Float2 Name="clustering" />
+            <Float Name="depth" />
+            <Float Name="deviation" />
+            <Float2 Name="deviationSpeed" />
+            <Word Name="extent" />
+            <Float Name="fade" />
+            <Float3 Name="fieldDirection" />
+            <Word Name="flags" />
+            <Float2 Name="lifetime" />
+            <Float2 Name="opacity" />
+            <Word Name="particleCount" />
+            <Float2 Name="period" />
+            <Float2 Name="rotation" />
+            <Float2 Name="scaleX" />
+            <Float2 Name="scaleY" />
+            <Dword Name="seed" />
+            <Float2 Name="speed" />
+            <Dword2 Name="texColRow" />
+            <Float Name="texFPS" />
+            <FileName Name="texPath" />
+            <Byte Name="type" />
+            <WcharPtr Name="name" />
+            <Dword Name="reserved" />
+          </List>
+          <ArrayPtr Name="particleFieldCutouts" TypeName="PackMapEnvDataPFieldCutoutV47">
+            <WcharPtr Name="name" />
+            <Float4 Name="x" />
+            <Float4 Name="y" />
+            <Float4 Name="z" />
+          </ArrayPtr>
+          <Ptr Name="sky" TypeName="PackMapEnvDataSkyV76">
+            <Byte Name="flags" />
+            <Float Name="dayBrightness" />
+            <Float Name="dayHazeBottom" />
+            <Float Name="dayHazeDensity" />
+            <Float Name="dayHazeFalloff" />
+            <Float Name="dayLightIntensity" />
+            <Float Name="dayStarDensity" />
+            <Float Name="nightBrightness" />
+            <Float Name="nightHazeBottom" />
+            <Float Name="nightHazeDensity" />
+            <Float Name="nightHazeFalloff" />
+            <Float Name="nightLightIntensity" />
+            <Float Name="nightStarDensity" />
+            <Float Name="verticalOffset" />
+          </Ptr>
+          <Ptr Name="skyCards" TypeName="PackMapEnvDataSkyCardsV78">
+            <ArrayPtr Name="cards" TypeName="PackMapEnvDataSkyCardV78">
+              <Struct Name="day" TypeName="PackMapEnvDataSkyCardAttributesV78">
+                <Float Name="azimuth" />
+                <Float Name="density" />
+                <Float Name="hazeDensity" />
+                <Float Name="latitude" />
+                <Float Name="lightIntensity" />
+                <Float Name="minHaze" />
+                <Float2 Name="scale" />
+                <Float Name="speed" />
+                <FileName Name="texture" />
+                <Float4 Name="textureUV" />
+                <Float Name="brightness" />
+                <Byte Name="flags" />
+                <Ptr Name="lensFlare" TypeName="PackMapEnvLensFlareV47">
+                  <ArrayPtr Name="atoms" TypeName="PackMapEnvLensFlareAtomV47">
+                    <Dword Name="rows" />
+                    <Dword Name="columns" />
+                    <Dword Name="start" />
+                    <Float Name="fps" />
+                    <Byte4 Name="color" />
+                    <Float2 Name="offset" />
+                    <Float2 Name="scale" />
+                    <Float Name="baseRotation" />
+                    <Float Name="cameraRotation" />
+                    <Byte Name="flags" />
+                  </ArrayPtr>
+                  <ArrayPtr Name="textures" TypeName="PackMapEnvLensFlareTextureV47">
+                    <FileName Name="texture" />
+                  </ArrayPtr>
+                  <FileName Name="material" />
+                  <Float2 Name="fadeBand" />
+                  <Float2 Name="reverseFadeBand" />
+                  <Float Name="opacityCoeff" />
+                  <Byte Name="flags" />
+                  <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                    <Dword Name="token" />
+                    <Float4 Name="value" />
+                  </ArrayPtr>
+                </Ptr>
+                <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardAttributesExV47">
+                  <Dword Name="dummy" />
+                </Ptr>
+              </Struct>
+              <Struct Name="night" TypeName="PackMapEnvDataSkyCardAttributesV78">
+                <Float Name="azimuth" />
+                <Float Name="density" />
+                <Float Name="hazeDensity" />
+                <Float Name="latitude" />
+                <Float Name="lightIntensity" />
+                <Float Name="minHaze" />
+                <Float2 Name="scale" />
+                <Float Name="speed" />
+                <FileName Name="texture" />
+                <Float4 Name="textureUV" />
+                <Float Name="brightness" />
+                <Byte Name="flags" />
+                <Ptr Name="lensFlare" TypeName="PackMapEnvLensFlareV47">
+                  <ArrayPtr Name="atoms" TypeName="PackMapEnvLensFlareAtomV47">
+                    <Dword Name="rows" />
+                    <Dword Name="columns" />
+                    <Dword Name="start" />
+                    <Float Name="fps" />
+                    <Byte4 Name="color" />
+                    <Float2 Name="offset" />
+                    <Float2 Name="scale" />
+                    <Float Name="baseRotation" />
+                    <Float Name="cameraRotation" />
+                    <Byte Name="flags" />
+                  </ArrayPtr>
+                  <ArrayPtr Name="textures" TypeName="PackMapEnvLensFlareTextureV47">
+                    <FileName Name="texture" />
+                  </ArrayPtr>
+                  <FileName Name="material" />
+                  <Float2 Name="fadeBand" />
+                  <Float2 Name="reverseFadeBand" />
+                  <Float Name="opacityCoeff" />
+                  <Byte Name="flags" />
+                  <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                    <Dword Name="token" />
+                    <Float4 Name="value" />
+                  </ArrayPtr>
+                </Ptr>
+                <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardAttributesExV47">
+                  <Dword Name="dummy" />
+                </Ptr>
+              </Struct>
+              <Dword Name="flags" />
+              <WcharPtr Name="name" />
+              <Float3 Name="location" />
+              <Ptr Name="material" TypeName="PackMapEnvDataSkyCardMaterialV47">
+                <FileName Name="filename" />
+                <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                  <Dword Name="token" />
+                  <Float4 Name="value" />
+                </ArrayPtr>
+                <ArrayPtr Name="textures" TypeName="PackMapEnvDataShaderTextureV47">
+                  <FileName Name="filename" />
+                  <Float4 Name="textureUV" />
+                </ArrayPtr>
+                <Struct Name="textureAnimation" TypeName="PackEnvDataSkyCardAnimationV47">
+                  <Float2 Name="textureAnimTranslation" />
+                  <Float2 Name="textureAnimScaleRangeX" />
+                  <Float2 Name="textureAnimScaleRangeY" />
+                  <Float2 Name="textureAnimScaleSpeed" />
+                  <Float Name="textureAnimRotation" />
+                  <Dword Name="texCoords" />
+                </Struct>
+                <Struct Name="flipbook" TypeName="PackMapEnvDataSkycardFlipbookV47">
+                  <Dword Name="rows" />
+                  <Dword Name="columns" />
+                  <Dword Name="start" />
+                  <Dword Name="count" />
+                  <Float Name="fps" />
+                </Struct>
+              </Ptr>
+              <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardExV47">
+                <Dword Name="dummy" />
+              </Ptr>
+            </ArrayPtr>
+          </Ptr>
+          <Ptr Name="spawns" TypeName="PackMapEnvDataSpawnGroupsV47">
+            <ArrayPtr Name="spawnGroups" TypeName="PackMapEnvDataSpawnListV47">
+              <ArrayPtr Name="spawns" TypeName="PackMapEnvDataSpawnModelDataV47">
+                <Dword2 Name="spawnRange" />
+                <Dword2 Name="lifeSpan" />
+                <Float2 Name="scaleRange" />
+                <Float2 Name="heightRange" />
+                <Float2 Name="rotXRange" />
+                <Float2 Name="rotYRange" />
+                <Float2 Name="rotZRange" />
+                <Float Name="probability" />
+                <Float Name="delay" />
+                <Dword Name="flags" />
+                <Token Name="animSequence" />
+                <FileName Name="modelFile" />
+                <Word Name="maxConcurrent" />
+              </ArrayPtr>
+            </ArrayPtr>
+            <ArrayPtr Name="targets" TypeName="Token" />
+          </Ptr>
+          <List Name="water" TypeName="PackMapEnvDataWaterV76">
+            <Dword Name="waterFlags" />
+            <Float Name="animAmplitude" />
+            <Float Name="animChoppiness" />
+            <Float2 Name="animWind" />
+            <Float Name="bumpAmount" />
+            <Float Name="bumpAngle0" />
+            <Float Name="bumpAngle1" />
+            <Float Name="bumpScale0" />
+            <Float Name="bumpScale1" />
+            <Float Name="bumpSpeed0" />
+            <Float Name="bumpSpeed1" />
+            <Float Name="bumpTile0" />
+            <Float Name="bumpTile1" />
+            <Float Name="patternAngle" />
+            <Float Name="patternTile" />
+            <Float Name="patternSpeed" />
+            <Float Name="patternEdge" />
+            <Byte4 Name="surfaceShallowColor" />
+            <Byte4 Name="surfaceDeepColor" />
+            <Byte4 Name="patternColor" />
+            <Float Name="surfaceFresnel" />
+            <Float Name="distortAmount" />
+            <Float Name="depthAttenuation" />
+            <FileName Name="materialFilename" />
+            <ArrayPtr Name="textureFilenames" TypeName="FileName" />
+            <ArrayPtr Name="constantTokens" TypeName="Dword" />
+            <ArrayPtr Name="constantValues" TypeName="Float4" />
+            <Float Name="foamSpawn" />
+            <Float Name="foamDissolve" />
+            <Float Name="foamDepthAttenuation" />
+            <Byte4 Name="foamColor0" />
+            <Byte4 Name="foamColor1" />
+          </List>
+          <List Name="wind" TypeName="PackMapEnvDataWindV76">
+            <Byte Name="azimuth" />
+            <Byte Name="elevation" />
+            <Byte Name="noise" />
+            <Byte Name="speed" />
+            <Byte Name="gust" />
+            <Byte Name="gustFreq" />
+            <Byte Name="gustSpeed" />
+          </List>
+          <List Name="audio" TypeName="PackMapEnvDataAudioV47">
+            <Token Name="token" />
+          </List>
+          <WcharPtr Name="name" />
+          <ArrayPtr Name="nightMods" TypeName="Byte" />
+          <Token Name="bindTarget" />
+          <Dword Name="flags" />
+          <Ptr Name="ext" TypeName="PackMapEnvDataBaseExV47">
+            <Ptr Name="ext2" TypeName="PackMapEnvDataBaseEx2V47">
+              <Dword Name="dummy" />
+            </Ptr>
+            <Float Name="brightTime" />
+            <Float Name="dimTime" />
+            <Float Name="darkCoeff" />
+            <Float Name="darkExp" />
+            <Float Name="darkMin" />
+            <Float Name="darkMax" />
+            <Float Name="brightMin" />
+            <Float Name="brightMax" />
+            <Float Name="brightScale" />
+            <Float Name="darkScale" />
+            <Float4 Name="waterReflectionParams" />
+          </Ptr>
+          <ArrayPtr Name="skyModeTex" TypeName="PackMapEnvDataSkyModeTexV76">
+            <FileName Name="texPathNE" />
+            <FileName Name="texPathSW" />
+            <FileName Name="texPathT" />
+          </ArrayPtr>
+          <FileName Name="starFile" />
+          <ArrayPtr Name="skyModeCubeTex" TypeName="PackMapEnvDataSkyModeCubeTexV47">
+            <FileName Name="texPathE" />
+            <FileName Name="texPathW" />
+            <FileName Name="texPathN" />
+            <FileName Name="texPathS" />
+            <FileName Name="texPathB" />
+            <FileName Name="texPathT" />
+          </ArrayPtr>
+        </Ptr>
+        <ArrayPtr Name="dataOverrideArray" TypeName="PackMapEnvDataOverrideV78">
+          <ArrayPtr Name="lighting" TypeName="PackMapEnvDataLightingV76">
+            <List Name="lights" TypeName="PackMapEnvDataLightV76">
+              <Byte3 Name="color" />
+              <Float Name="intensity" />
+              <Float3 Name="direction" />
+            </List>
+            <Float Name="shadowInfluence" />
+            <Byte3 Name="backlightColor" />
+            <Float Name="backlightIntensity" />
+          </ArrayPtr>
+          <ArrayPtr Name="lightingCharGroups" TypeName="PackMapEnvDataLightingCharGroupV47">
+            <ArrayPtr Name="lightingChar" TypeName="PackMapEnvDataLightingCharV47">
+              <Float Name="sunScale" />
+              <Float Name="saturation" />
+              <Float Name="sunFill" />
+              <Float Name="ambScale" />
+              <Float Name="ambFill" />
+              <Byte Name="flags" />
+            </ArrayPtr>
+          </ArrayPtr>
+          <Ptr Name="clouds" TypeName="PackMapEnvDataCloudsV76">
+            <ArrayPtr Name="layers" TypeName="PackMapEnvDataLayerV76">
+              <Float Name="altitude" />
+              <Float Name="cutOut" />
+              <Float Name="depth" />
+              <Float Name="extent" />
+              <Float Name="scale" />
+              <FileName Name="texture" />
+              <ArrayPtr Name="attributes" TypeName="PackMapEnvDataLayerAttributesV76">
+                <Float Name="brightness" />
+                <Float Name="density" />
+                <Float Name="haze" />
+                <Float Name="lightIntensity" />
+                <Float2 Name="velocity" />
+                <Float Name="fadeWidth" />
+                <Float Name="fadeEnd" />
+                <Dword Name="reserved" />
+              </ArrayPtr>
+              <WcharPtr Name="name" />
+              <Dword Name="reserved" />
+            </ArrayPtr>
+          </Ptr>
+          <List Name="coloredLightRings" TypeName="PackMapEnvDataColoredLightRingsV47">
+            <Float2 Name="range" />
+            <Array Name="distances" Size="6" TypeName="Float" />
+            <Array Name="lightColors" Size="6" TypeName="Byte4" />
+            <Array Name="shadowColors" Size="6" TypeName="Byte4" />
+          </List>
+          <List Name="effect" TypeName="PackMapEnvDataEffectV76">
+            <Byte4 Name="glow" />
+            <Byte4 Name="tintColor" />
+            <Byte4 Name="tintTargetColor" />
+            <Float Name="saturation" />
+            <Float Name="tintAmount" />
+            <Float Name="tintFocus" />
+            <Byte4 Name="glowLevel" />
+            <Float Name="glowAmplify" />
+            <Float Name="focalDepth" />
+            <Float Name="focalRange" />
+            <Float Name="ssaoAmount" />
+            <Float Name="ssaoBrighten" />
+            <Float Name="ssaoContrast" />
+            <Float Name="ssaoSunScale" />
+            <Dword Name="flags" />
+            <FileName Name="clutTexturePath" />
+            <Ptr Name="ext" TypeName="PackMapEnvDataEffectExV47">
+              <Dword Name="dummy" />
+            </Ptr>
+          </List>
+          <List Name="haze" TypeName="PackMapEnvDataHazeV76">
+            <Byte4 Name="nearColor" />
+            <Byte4 Name="farColor" />
+            <Float2 Name="distRange" />
+            <Byte4 Name="heightColor" />
+            <Float2 Name="heightRange" />
+            <Float Name="depthCue" />
+            <Float2 Name="sunDirRange" />
+          </List>
+          <List Name="particleFields" TypeName="PackMapEnvDataPFieldV76">
+            <Float Name="altitude" />
+            <Float2 Name="angle" />
+            <Word Name="clusterCount" />
+            <Float2 Name="clustering" />
+            <Float Name="depth" />
+            <Float Name="deviation" />
+            <Float2 Name="deviationSpeed" />
+            <Word Name="extent" />
+            <Float Name="fade" />
+            <Float3 Name="fieldDirection" />
+            <Word Name="flags" />
+            <Float2 Name="lifetime" />
+            <Float2 Name="opacity" />
+            <Word Name="particleCount" />
+            <Float2 Name="period" />
+            <Float2 Name="rotation" />
+            <Float2 Name="scaleX" />
+            <Float2 Name="scaleY" />
+            <Dword Name="seed" />
+            <Float2 Name="speed" />
+            <Dword2 Name="texColRow" />
+            <Float Name="texFPS" />
+            <FileName Name="texPath" />
+            <Byte Name="type" />
+            <WcharPtr Name="name" />
+            <Dword Name="reserved" />
+          </List>
+          <ArrayPtr Name="particleFieldCutouts" TypeName="PackMapEnvDataPFieldCutoutV47">
+            <WcharPtr Name="name" />
+            <Float4 Name="x" />
+            <Float4 Name="y" />
+            <Float4 Name="z" />
+          </ArrayPtr>
+          <Ptr Name="sky" TypeName="PackMapEnvDataSkyV76">
+            <Byte Name="flags" />
+            <Float Name="dayBrightness" />
+            <Float Name="dayHazeBottom" />
+            <Float Name="dayHazeDensity" />
+            <Float Name="dayHazeFalloff" />
+            <Float Name="dayLightIntensity" />
+            <Float Name="dayStarDensity" />
+            <Float Name="nightBrightness" />
+            <Float Name="nightHazeBottom" />
+            <Float Name="nightHazeDensity" />
+            <Float Name="nightHazeFalloff" />
+            <Float Name="nightLightIntensity" />
+            <Float Name="nightStarDensity" />
+            <Float Name="verticalOffset" />
+          </Ptr>
+          <Ptr Name="skyCards" TypeName="PackMapEnvDataSkyCardsV78">
+            <ArrayPtr Name="cards" TypeName="PackMapEnvDataSkyCardV78">
+              <Struct Name="day" TypeName="PackMapEnvDataSkyCardAttributesV78">
+                <Float Name="azimuth" />
+                <Float Name="density" />
+                <Float Name="hazeDensity" />
+                <Float Name="latitude" />
+                <Float Name="lightIntensity" />
+                <Float Name="minHaze" />
+                <Float2 Name="scale" />
+                <Float Name="speed" />
+                <FileName Name="texture" />
+                <Float4 Name="textureUV" />
+                <Float Name="brightness" />
+                <Byte Name="flags" />
+                <Ptr Name="lensFlare" TypeName="PackMapEnvLensFlareV47">
+                  <ArrayPtr Name="atoms" TypeName="PackMapEnvLensFlareAtomV47">
+                    <Dword Name="rows" />
+                    <Dword Name="columns" />
+                    <Dword Name="start" />
+                    <Float Name="fps" />
+                    <Byte4 Name="color" />
+                    <Float2 Name="offset" />
+                    <Float2 Name="scale" />
+                    <Float Name="baseRotation" />
+                    <Float Name="cameraRotation" />
+                    <Byte Name="flags" />
+                  </ArrayPtr>
+                  <ArrayPtr Name="textures" TypeName="PackMapEnvLensFlareTextureV47">
+                    <FileName Name="texture" />
+                  </ArrayPtr>
+                  <FileName Name="material" />
+                  <Float2 Name="fadeBand" />
+                  <Float2 Name="reverseFadeBand" />
+                  <Float Name="opacityCoeff" />
+                  <Byte Name="flags" />
+                  <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                    <Dword Name="token" />
+                    <Float4 Name="value" />
+                  </ArrayPtr>
+                </Ptr>
+                <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardAttributesExV47">
+                  <Dword Name="dummy" />
+                </Ptr>
+              </Struct>
+              <Struct Name="night" TypeName="PackMapEnvDataSkyCardAttributesV78">
+                <Float Name="azimuth" />
+                <Float Name="density" />
+                <Float Name="hazeDensity" />
+                <Float Name="latitude" />
+                <Float Name="lightIntensity" />
+                <Float Name="minHaze" />
+                <Float2 Name="scale" />
+                <Float Name="speed" />
+                <FileName Name="texture" />
+                <Float4 Name="textureUV" />
+                <Float Name="brightness" />
+                <Byte Name="flags" />
+                <Ptr Name="lensFlare" TypeName="PackMapEnvLensFlareV47">
+                  <ArrayPtr Name="atoms" TypeName="PackMapEnvLensFlareAtomV47">
+                    <Dword Name="rows" />
+                    <Dword Name="columns" />
+                    <Dword Name="start" />
+                    <Float Name="fps" />
+                    <Byte4 Name="color" />
+                    <Float2 Name="offset" />
+                    <Float2 Name="scale" />
+                    <Float Name="baseRotation" />
+                    <Float Name="cameraRotation" />
+                    <Byte Name="flags" />
+                  </ArrayPtr>
+                  <ArrayPtr Name="textures" TypeName="PackMapEnvLensFlareTextureV47">
+                    <FileName Name="texture" />
+                  </ArrayPtr>
+                  <FileName Name="material" />
+                  <Float2 Name="fadeBand" />
+                  <Float2 Name="reverseFadeBand" />
+                  <Float Name="opacityCoeff" />
+                  <Byte Name="flags" />
+                  <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                    <Dword Name="token" />
+                    <Float4 Name="value" />
+                  </ArrayPtr>
+                </Ptr>
+                <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardAttributesExV47">
+                  <Dword Name="dummy" />
+                </Ptr>
+              </Struct>
+              <Dword Name="flags" />
+              <WcharPtr Name="name" />
+              <Float3 Name="location" />
+              <Ptr Name="material" TypeName="PackMapEnvDataSkyCardMaterialV47">
+                <FileName Name="filename" />
+                <ArrayPtr Name="constants" TypeName="PackMapEnvDataShaderConstantV47">
+                  <Dword Name="token" />
+                  <Float4 Name="value" />
+                </ArrayPtr>
+                <ArrayPtr Name="textures" TypeName="PackMapEnvDataShaderTextureV47">
+                  <FileName Name="filename" />
+                  <Float4 Name="textureUV" />
+                </ArrayPtr>
+                <Struct Name="textureAnimation" TypeName="PackEnvDataSkyCardAnimationV47">
+                  <Float2 Name="textureAnimTranslation" />
+                  <Float2 Name="textureAnimScaleRangeX" />
+                  <Float2 Name="textureAnimScaleRangeY" />
+                  <Float2 Name="textureAnimScaleSpeed" />
+                  <Float Name="textureAnimRotation" />
+                  <Dword Name="texCoords" />
+                </Struct>
+                <Struct Name="flipbook" TypeName="PackMapEnvDataSkycardFlipbookV47">
+                  <Dword Name="rows" />
+                  <Dword Name="columns" />
+                  <Dword Name="start" />
+                  <Dword Name="count" />
+                  <Float Name="fps" />
+                </Struct>
+              </Ptr>
+              <Ptr Name="ext" TypeName="PackMapEnvDataSkyCardExV47">
+                <Dword Name="dummy" />
+              </Ptr>
+            </ArrayPtr>
+          </Ptr>
+          <Ptr Name="spawns" TypeName="PackMapEnvDataSpawnGroupsV47">
+            <ArrayPtr Name="spawnGroups" TypeName="PackMapEnvDataSpawnListV47">
+              <ArrayPtr Name="spawns" TypeName="PackMapEnvDataSpawnModelDataV47">
+                <Dword2 Name="spawnRange" />
+                <Dword2 Name="lifeSpan" />
+                <Float2 Name="scaleRange" />
+                <Float2 Name="heightRange" />
+                <Float2 Name="rotXRange" />
+                <Float2 Name="rotYRange" />
+                <Float2 Name="rotZRange" />
+                <Float Name="probability" />
+                <Float Name="delay" />
+                <Dword Name="flags" />
+                <Token Name="animSequence" />
+                <FileName Name="modelFile" />
+                <Word Name="maxConcurrent" />
+              </ArrayPtr>
+            </ArrayPtr>
+            <ArrayPtr Name="targets" TypeName="Token" />
+          </Ptr>
+          <List Name="water" TypeName="PackMapEnvDataWaterV76">
+            <Dword Name="waterFlags" />
+            <Float Name="animAmplitude" />
+            <Float Name="animChoppiness" />
+            <Float2 Name="animWind" />
+            <Float Name="bumpAmount" />
+            <Float Name="bumpAngle0" />
+            <Float Name="bumpAngle1" />
+            <Float Name="bumpScale0" />
+            <Float Name="bumpScale1" />
+            <Float Name="bumpSpeed0" />
+            <Float Name="bumpSpeed1" />
+            <Float Name="bumpTile0" />
+            <Float Name="bumpTile1" />
+            <Float Name="patternAngle" />
+            <Float Name="patternTile" />
+            <Float Name="patternSpeed" />
+            <Float Name="patternEdge" />
+            <Byte4 Name="surfaceShallowColor" />
+            <Byte4 Name="surfaceDeepColor" />
+            <Byte4 Name="patternColor" />
+            <Float Name="surfaceFresnel" />
+            <Float Name="distortAmount" />
+            <Float Name="depthAttenuation" />
+            <FileName Name="materialFilename" />
+            <ArrayPtr Name="textureFilenames" TypeName="FileName" />
+            <ArrayPtr Name="constantTokens" TypeName="Dword" />
+            <ArrayPtr Name="constantValues" TypeName="Float4" />
+            <Float Name="foamSpawn" />
+            <Float Name="foamDissolve" />
+            <Float Name="foamDepthAttenuation" />
+            <Byte4 Name="foamColor0" />
+            <Byte4 Name="foamColor1" />
+          </List>
+          <List Name="wind" TypeName="PackMapEnvDataWindV76">
+            <Byte Name="azimuth" />
+            <Byte Name="elevation" />
+            <Byte Name="noise" />
+            <Byte Name="speed" />
+            <Byte Name="gust" />
+            <Byte Name="gustFreq" />
+            <Byte Name="gustSpeed" />
+          </List>
+          <List Name="audio" TypeName="PackMapEnvDataAudioV47">
+            <Token Name="token" />
+          </List>
+          <WcharPtr Name="name" />
+          <ArrayPtr Name="nightMods" TypeName="Byte" />
+          <Token Name="bindTarget" />
+          <Dword Name="flags" />
+          <Ptr Name="ext" TypeName="PackMapEnvDataBaseExV47">
+            <Ptr Name="ext2" TypeName="PackMapEnvDataBaseEx2V47">
+              <Dword Name="dummy" />
+            </Ptr>
+            <Float Name="brightTime" />
+            <Float Name="dimTime" />
+            <Float Name="darkCoeff" />
+            <Float Name="darkExp" />
+            <Float Name="darkMin" />
+            <Float Name="darkMax" />
+            <Float Name="brightMin" />
+            <Float Name="brightMax" />
+            <Float Name="brightScale" />
+            <Float Name="darkScale" />
+            <Float4 Name="waterReflectionParams" />
+          </Ptr>
+          <ArrayPtr Name="skyModeTex" TypeName="PackMapEnvDataSkyModeTexV76">
+            <FileName Name="texPathNE" />
+            <FileName Name="texPathSW" />
+            <FileName Name="texPathT" />
+          </ArrayPtr>
+          <FileName Name="starFile" />
+          <ArrayPtr Name="skyModeCubeTex" TypeName="PackMapEnvDataSkyModeCubeTexV47">
+            <FileName Name="texPathE" />
+            <FileName Name="texPathW" />
+            <FileName Name="texPathN" />
+            <FileName Name="texPathS" />
+            <FileName Name="texPathB" />
+            <FileName Name="texPathT" />
+          </ArrayPtr>
+          <Token Name="token" />
+          <Token Name="guid" />
+        </ArrayPtr>
+      </Version>
     </Chunk>
     <Chunk Name="laye">
       <Version Id="0" TypeName="PackMapLayers">
