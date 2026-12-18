@@ -5,7 +5,5 @@ members = [
     "network",
     "protocol",
     "protocol-schema",
-    "research/proxy_game",
-    "research/proxy_auth",
 ]
 resolver = "3"
